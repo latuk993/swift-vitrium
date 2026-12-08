@@ -84,12 +84,20 @@ struct ModifierSlider: View {
     @Binding var rentagleHeight: CGFloat
 
     var body: some View {
-        VStack(spacing: 30) {
-            Text("Ширина: \(Int(rentagleWidth))")
-            Slider(value: $rentagleWidth, in: 50...500)
-            
-            Text("Высота: \(Int(rentagleHeight))")
-            Slider(value: $rentagleHeight, in: 50...500)
+        VStack(spacing: 16) {
+            VStack(aligment: .leading, spacing: 6) {
+                Text("Ширина: \(Int(rentagleWidth))")
+                .font(.caption.weight(.medium))
+                Slider(value: $rentagleWidth, in: 50...500)
+            }
+            VStack(aligment: .leading, spacing: 6) {
+                Text("Высота: \(Int(rentagleHeight))")
+                .font(.caption.weight(.medium))
+                Slider(value: $rentagleHeight, in: 50...500)
+            }
         }
+        .padding(16)
+        .glassEffect(.regular, in: RoundedRectangle(cornerRadium: 24))
+        .padding(horizontal)
     }
 }
