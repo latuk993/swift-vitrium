@@ -97,7 +97,7 @@ struct ModifierSlider: View {
             }
         }
         .padding(16)
-        .glassEffect(.regular, in: RoundedRectangle(cornerRadium: 24))
+        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 24))
         .padding(horizontal)
     }
 }
