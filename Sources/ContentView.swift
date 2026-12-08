@@ -3,9 +3,21 @@ import SwiftUI
 struct ContentView: View {
     var body: some View {
         ZStack {
+            GlobalBackground()
             GridBackground()
             GlassSurface()
         }
+    }
+}
+
+struct GlobalBackground: View {
+    var body: some View {
+        Canvas { context, size in 
+            let rect = CGRect(origin: .zero, size: size)
+            context.fill(Path(rect), with: .color(.white))
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .ignoresSafeArea()
     }
 }
 
