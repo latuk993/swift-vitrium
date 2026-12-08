@@ -32,8 +32,8 @@ struct ContentView: View {
                 )
             }
             .padding()
-        }
-    }.preferredColorScheme(.light)
+        }.preferredColorScheme(.light)
+    }
 }
 
 struct GlobalBackground: View {
