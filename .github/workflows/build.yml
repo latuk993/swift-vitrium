@@ -1,0 +1,36 @@
+name: Собираем витриус на макос
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - name: Получение исходников
+        uses: actions/checkout@v6
+      - name: Установка икскода
+        run: brew install xcodegen
+      - name: наконец генерация проекта
+        run: xcodegen generate
+      - name: компиляция
+        run: |
+          xcodebuild -project Vitrium.xcodeproj \
+            -scheme Vitrium \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      - name: упаковка артефактов
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Vitrium.app Payload/
+          zip -qr Vitrium.ipa Payload/
+      - name: Загрузка артефакта
+        uses: actions/upload-artifact@v7
+        with:
+          name: Vitrium-Build
+          path: Vitrium.ipa
+          if-no-files-found: error

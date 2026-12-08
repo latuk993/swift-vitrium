@@ -1,0 +1,25 @@
+name: Vitrium
+
+targets:
+  Vitrium:
+    type: application
+    platform: iOS
+    deploymentTarget: '26.0'
+    sources: 
+      - Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ru.latuk.vitrium 
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Vitrium
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        MARKETING_VERSION: "0.1.1"
+        CURRENT_PROJECT_VERSION: "1"
+
+schemes: 
+  Vitrium:
+    build: 
+      targets:
+        Vitrium: all
