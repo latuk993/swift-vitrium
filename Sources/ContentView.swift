@@ -52,6 +52,6 @@ struct GlassSurface: View {
     var body: some View {
         Color.clear
         .frame(width: diameter, height: diameter)
-        .glassEffect(.clear, in: Circle())
+        .glassEffect(.clear.interactive(), in: Circle())
     }
 }
