@@ -85,12 +85,12 @@ struct ModifierSlider: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            VStack(aligment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 6) {
                 Text("Ширина: \(Int(rentagleWidth))")
                 .font(.caption.weight(.medium))
                 Slider(value: $rentagleWidth, in: 50...500)
             }
-            VStack(aligment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 6) {
                 Text("Высота: \(Int(rentagleHeight))")
                 .font(.caption.weight(.medium))
                 Slider(value: $rentagleHeight, in: 50...500)
