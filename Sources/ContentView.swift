@@ -16,7 +16,7 @@ struct ContentView: View {
                 GlobalBackground()
                 GridBackground()
                 GlassSurface(rentagleWidth: rentagleWidth, rentagleHeight: rentagleHeight)
-                ModifierSlider(rentagleHeight: $rentagleHeight, rentagleWidth: $rentagleWidth)
+                ModifierSlider(rentagleWidth: $rentagleWidth, rentagleHeight: $rentagleHeight)
                 .padding()
             }
         }
@@ -98,6 +98,6 @@ struct ModifierSlider: View {
         }
         .padding(16)
         .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 24))
-        .padding(horizontal)
+        .padding(.horizontal)
     }
 }
