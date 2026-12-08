@@ -5,22 +5,34 @@ struct ContentView: View {
     @State private var rentagleHeight: CGFloat = 300.0
 
     var body: some View {
-        VStack {
-            Text("Vitrium")
-            .font(.title)
+        ZStack {
+            GlobalBackground()
 
-            Text("оч надо для анализа")
-            .font(.system(size:16, weight: .medium))
+            VStack(spacing: 20) {
+                VStack(spacing: 4) {
+                    Text("Vitrium")
+                        .font(.largeTitle.bold())
 
-            ZStack {
-                GlobalBackground()
-                GridBackground()
-                GlassSurface(rentagleWidth: rentagleWidth, rentagleHeight: rentagleHeight)
-                ModifierSlider(rentagleWidth: $rentagleWidth, rentagleHeight: $rentagleHeight)
-                .padding()
+                    Text("оч надо для анализа")
+                        .font(.system(size: 16, weight: .medium))
+                }
+
+                ZStack {
+                    GridBackground()
+                    GlassSurface(
+                        rentagleWidth: rentagleWidth,
+                        rentagleHeight: rentagleHeight
+                    )
+                }
+                .frame(height: 360)
+
+                ModifierSlider(
+                    rentagleWidth: $rentagleWidth,
+                    rentagleHeight: $rentagleHeight
+                )
             }
+            .padding()
         }
-        
     }
 }
 
@@ -53,7 +65,8 @@ struct GridBackground: View {
             context.stroke(path, with: .color(.black), lineWidth: 1)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.white)
+        .background(.clear)
+        .clipShape(RoundedRectangle(cornerRadius: 24))
     }
 }
 
@@ -68,8 +81,6 @@ struct GlassSurface: View {
             .frame(width: diameter, height: diameter)
             .glassEffect(.clear.interactive(), in: Circle())
             .contentShape(Circle())
-
-            Spacer()
 
             Color.clear
             .frame(width: rentagleWidth, height: rentagleHeight)
